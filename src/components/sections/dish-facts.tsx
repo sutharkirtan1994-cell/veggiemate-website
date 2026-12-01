@@ -45,12 +45,12 @@ export function DishFacts({
         </caption>
         <thead>
           <tr className="border-b border-[var(--border)]">
-            <th scope="col" className="eyebrow py-3 text-muted-foreground">
+            <th scope="col" className="eyebrow py-2 text-muted-foreground">
               Approximate — per 100g
             </th>
             <th
               scope="col"
-              className="eyebrow py-3 text-right text-muted-foreground"
+              className="eyebrow py-2 text-right text-muted-foreground"
             >
               Amount
             </th>
@@ -58,10 +58,10 @@ export function DishFacts({
         </thead>
         <tbody>
           <tr className="border-b border-[var(--border)]">
-            <th scope="row" className="py-4 font-sans font-normal">
+            <th scope="row" className="py-2.5 font-sans font-normal">
               Energy
             </th>
-            <td className="py-4 text-right font-display text-2xl tabular-nums">
+            <td className="py-2.5 text-right font-display text-2xl tabular-nums">
               {nutrition.kcal}
               <span className="ml-1 font-sans text-sm text-muted-foreground">
                 kcal
@@ -76,11 +76,11 @@ export function DishFacts({
               <tr key={m.key} className="border-b border-[var(--border)]">
                 <th
                   scope="row"
-                  className="w-[45%] py-4 font-sans font-normal align-middle"
+                  className="w-[45%] py-2.5 font-sans font-normal align-middle"
                 >
                   {m.label}
                 </th>
-                <td className="py-4 align-middle">
+                <td className="py-2.5 align-middle">
                   <div className="flex items-center justify-end gap-4">
                     <span
                       aria-hidden="true"
@@ -104,38 +104,38 @@ export function DishFacts({
           })}
 
           <tr className="border-b border-[var(--border)]">
-            <th scope="row" className="py-4 font-sans font-normal">
+            <th scope="row" className="py-2.5 font-sans font-normal">
               Vitamin A
             </th>
-            <td className="py-4 text-right font-display text-xl tabular-nums">
+            <td className="py-2.5 text-right font-display text-xl tabular-nums">
               {nutrition.vitaminA}
             </td>
           </tr>
           <tr>
-            <th scope="row" className="py-4 font-sans font-normal">
+            <th scope="row" className="py-2.5 font-sans font-normal">
               Vitamin B-complex
             </th>
-            <td className="py-4 text-right font-display text-xl tabular-nums">
+            <td className="py-2.5 text-right font-display text-xl tabular-nums">
               {nutrition.vitaminB}
             </td>
           </tr>
         </tbody>
       </table>
 
-      <p className="mt-6 text-sm text-muted-foreground prose-measure">
+      <p className="mt-4 text-sm text-muted-foreground prose-measure">
         These figures are never exact — they shift with the amount of each
         ingredient used on the day. What is shown here is a general average
         drawn from wider food composition data, not a laboratory test of our
         own kitchen.
       </p>
 
-      <div className="mt-10">
+      <div className="mt-7">
         <p className="eyebrow text-muted-foreground">Key ingredients</p>
-        <ul className="mt-4 grid gap-x-8 gap-y-0 sm:grid-cols-2">
+        <ul className="mt-3 grid gap-x-8 gap-y-0 sm:grid-cols-2">
           {ingredients.map((ing) => (
             <li
               key={ing.name}
-              className="flex items-baseline justify-between gap-3 border-b border-[var(--border)] py-2.5 text-sm"
+              className="flex items-baseline justify-between gap-3 border-b border-[var(--border)] py-1.5 text-sm"
             >
               <span>{ing.name}</span>
               <span className="text-right text-muted-foreground">
