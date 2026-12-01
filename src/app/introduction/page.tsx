@@ -80,6 +80,22 @@ const FILMS: DishFilm[] = [
       "Jhal Muri is more than a snack. It is the taste of Kolkata's streets, in every crunchy handful.",
     ],
   },
+  {
+    slug: "dosa-idli",
+    name: "Dosa and Idli",
+    origin: "South India",
+    video: {
+      src: "/video/dosa-idli-introduction.mp4",
+      poster: "/dishes/dosa-idli.jpg",
+      captions: "/captions/dosa-idli-introduction.vtt",
+      label: "Dosa and Idli — introduction",
+    },
+    description: [
+      "Dosa and Idli represent ancient South Indian culinary traditions rooted in centuries of history, with early forms documented in Sangam literature and medieval treatises such as the twelfth-century Sanskrit encyclopedia Manasollasa. Both staples are prepared from a blended batter of soaked rice and black gram (urad dal), which undergoes natural overnight micro-floral fermentation. This fermentation leavens the batter with carbon dioxide gas, increases B-complex vitamin levels, and enhances the bioavailability of essential micronutrients and plant proteins. In Ayurvedic gastrodynamics, the resulting sour taste (Amla Rasa) and warming potency (Ushna Virya) help pacify Vata Dosha by promoting smooth digestive movement (Vatanulomana).",
+      "Thermal processing (Samskara) further defines their distinct culinary identities and metabolic effects. Steam-cooking Idli aligns with the Ayurvedic therapeutic modality of Svedana, using atmospheric vapour without added cooking fats to produce a light (Laghu), easily digestible cake suited to the body's digestive fire (Jatharagni). Griddle-roasting Dosa with oil or ghee on a hot tawa, by contrast, stimulates appetite (Deepana) and palatability (Rochana), creating a golden, aromatic crispness.",
+      "When these fermented staples are paired with vegetable-rich sambhar, the combination of grains and legumes forms a complete protein profile alongside complex carbohydrates and dietary fibre.",
+    ],
+  },
 ];
 
 export default function IntroductionPage() {
