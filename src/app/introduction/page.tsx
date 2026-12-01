@@ -4,7 +4,6 @@ import { Plate } from "@/components/media/plate";
 import { VideoPlayer } from "@/components/media/video-player";
 import {
   DishFacts,
-  type ApproxNutrition,
   type DishIngredient,
 } from "@/components/sections/dish-facts";
 import { Eyebrow } from "@/components/ui/badges";
@@ -25,7 +24,6 @@ interface DishFilm {
   /** Shown instead of the video while there isn't one yet. */
   image?: string;
   description: string[];
-  nutrition100g: ApproxNutrition;
   ingredients: DishIngredient[];
 }
 
@@ -51,15 +49,6 @@ const FILMS: DishFilm[] = [
       "At Veggie Mate, we celebrate this authentic Gujarati classic with fresh ingredients, carefully selected spices and a passion for bringing traditional vegetarian street food to your plate. We believe vegetarian food should never be boring — it should be full of flavour, goodness and satisfaction.",
       "One dish, countless flavours, and a little taste of Gujarat in every bite.",
     ],
-    nutrition100g: {
-      kcal: 180,
-      protein: 6,
-      carbs: 18,
-      fat: 9,
-      fibre: 4,
-      vitaminA: "45mcg",
-      vitaminB: "0.15mg",
-    },
     ingredients: [
       { name: "Dried white peas", nutrient: "Plant protein, fibre" },
       { name: "Onion", nutrient: "Vitamin C" },
@@ -93,15 +82,6 @@ const FILMS: DishFilm[] = [
       "Ragda Pattice is loved for its perfect balance of spicy, sweet, tangy and crunchy flavours. It is affordable, filling and satisfying — the combination of hot ragda, crispy potato patties and fresh chutneys makes it a favourite street food for people of all ages.",
       "More than just a snack, Ragda Pattice represents the rich tradition of Indian vegetarian street food.",
     ],
-    nutrition100g: {
-      kcal: 165,
-      protein: 5,
-      carbs: 22,
-      fat: 6,
-      fibre: 3.5,
-      vitaminA: "35mcg",
-      vitaminB: "0.14mg",
-    },
     ingredients: [
       { name: "Potato", nutrient: "Carbohydrate energy" },
       { name: "Dried white peas", nutrient: "Plant protein, fibre" },
@@ -134,15 +114,6 @@ const FILMS: DishFilm[] = [
       "People love it because it is affordable, made fresh on the spot, light, and packed with flavour — every handful bringing crunch, freshness, spice and a sharp tangy kick.",
       "Jhal Muri is more than a snack. It is the taste of Kolkata's streets, in every crunchy handful.",
     ],
-    nutrition100g: {
-      kcal: 150,
-      protein: 4,
-      carbs: 24,
-      fat: 5,
-      fibre: 2.5,
-      vitaminA: "50mcg",
-      vitaminB: "0.18mg",
-    },
     ingredients: [
       { name: "Puffed rice", nutrient: "Carbohydrate energy" },
       { name: "Roasted peanuts", nutrient: "Plant protein, healthy fats" },
@@ -171,15 +142,6 @@ const FILMS: DishFilm[] = [
       "Thermal processing (Samskara) further defines their distinct culinary identities and metabolic effects. Steam-cooking Idli aligns with the Ayurvedic therapeutic modality of Svedana, using atmospheric vapour without added cooking fats to produce a light (Laghu), easily digestible cake suited to the body's digestive fire (Jatharagni). Griddle-roasting Dosa with oil or ghee on a hot tawa, by contrast, stimulates appetite (Deepana) and palatability (Rochana), creating a golden, aromatic crispness.",
       "When these fermented staples are paired with vegetable-rich sambhar, the combination of grains and legumes forms a complete protein profile alongside complex carbohydrates and dietary fibre.",
     ],
-    nutrition100g: {
-      kcal: 140,
-      protein: 4,
-      carbs: 26,
-      fat: 3,
-      fibre: 1.5,
-      vitaminA: "8mcg",
-      vitaminB: "0.22mg",
-    },
     ingredients: [
       { name: "Rice", nutrient: "Carbohydrate energy" },
       { name: "Black gram (urad dal)", nutrient: "Plant protein" },
@@ -218,10 +180,7 @@ export default function IntroductionPage() {
                 />
               )}
               <div className="mt-10">
-                <DishFacts
-                  nutrition={film.nutrition100g}
-                  ingredients={film.ingredients}
-                />
+                <DishFacts ingredients={film.ingredients} />
               </div>
             </div>
             <div>
