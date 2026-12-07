@@ -90,5 +90,6 @@ export const nav = [
   { href: "/story", label: "Story" },
   { href: "/introduction", label: "What's cooking" },
   { href: "/eating-by-hand", label: "Eating by hand" },
+  { href: "/served-on-leaves", label: "Served on leaves" },
   { href: "/#find-us", label: "Find us" },
 ] as const;

@@ -259,6 +259,39 @@
     background: var(--border);
     opacity: 0.6;
   }
+
+  /* Quick content swap inside an interactive panel — not a scroll reveal. */
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-in-fast {
+      animation: fade-in-fast 0.35s ease-out;
+    }
+  }
+  @keyframes fade-in-fast {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* A couple of soft pulses to invite a first tap — stops on its own. */
+  @media (prefers-reduced-motion: no-preference) {
+    .invite-pulse {
+      animation: invite-pulse 1.6s ease-out 2;
+    }
+  }
+  @keyframes invite-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 35%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 0%, transparent);
+    }
+  }
 }
 
 @layer utilities {
