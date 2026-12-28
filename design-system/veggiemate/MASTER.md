@@ -239,7 +239,7 @@ than shipping nothing.
 | What | Where | Note |
 |---|---|---|
 | **Platter price** | `src/content/dishes/index.ts` | `$48.00` is a round ~25%-off guess against the six dishes' full price. Not given explicitly — confirm. |
-| **Crimea Park / Scarborough hours** | `src/lib/site.ts` | Days are confirmed, exact trading hours are assumed `17:00–21:00` |
+| **Scarborough Food Market hours** | `src/lib/site.ts` | Thursday evening is confirmed, exact trading hours are assumed `17:00–21:00` |
 | **Nutrition figures** | every dish | Recipe estimates, not lab-analysed. The disclaimer says so — keep it. |
 | **Order delivery** | `src/app/order/actions.ts` | **Not wired.** Orders are logged server-side and reach nobody. |
 | **All photography and video** | `Plate` / `DishVideo` | Placeholders render as composed frames until `src` is filled in |

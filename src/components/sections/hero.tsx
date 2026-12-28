@@ -2,7 +2,7 @@ import { ArrowRight } from "@/components/icons";
 import { CinematicBackdrop } from "@/components/media/cinematic-backdrop";
 import { ButtonLink } from "@/components/ui/button";
 import { dishesByCategory, PLATTER_PRICE } from "@/content/dishes";
-import { site } from "@/lib/site";
+import { pitches, site } from "@/lib/site";
 import { formatPrice, numberWord } from "@/lib/utils";
 
 /**
@@ -49,7 +49,7 @@ export function Hero() {
           <p className="lede prose-measure mt-10 text-muted-foreground">
             Sev usal from Vadodara. Misal pav from Kolhapur. {chaatCount}{" "}
             chaats behind them, built the second you order — every dish on the
-            board vegan or vegetarian. Parked somewhere in {site.city}.
+            board vegan or vegetarian. Parked at {pitches[0].name}.
           </p>
 
           <div className="mt-12 flex flex-wrap items-center gap-5">

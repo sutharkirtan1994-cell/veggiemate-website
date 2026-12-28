@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { Check, Spinner, Warning } from "@/components/icons";
+import { Check, Pin, Spinner, Warning } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Field, fieldClasses } from "@/components/ui/field";
 import { submitOrder } from "@/app/order/actions";
@@ -122,29 +122,40 @@ export function OrderForm({ dishes, preselected }: OrderFormProps) {
       <fieldset className="space-y-8 border-0 p-0">
         <legend className="eyebrow mb-6 text-gold">Where and when</legend>
 
-        <Field
-          id="pitch"
-          label="Collection point"
-          error={errors.pitch}
-          hint="We only cook where the truck is parked — pick the pitch nearest you."
-          required
-        >
-          {(p) => (
-            <select
-              {...p}
-              name="pitch"
-              value={pitchId}
-              onChange={(e) => setPitchId(e.target.value)}
-              className={fieldClasses}
-            >
-              {pitches.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.name}, {option.area} — {option.days}
-                </option>
-              ))}
-            </select>
-          )}
-        </Field>
+        {pitches.length > 1 ? (
+          <Field
+            id="pitch"
+            label="Collection point"
+            error={errors.pitch}
+            hint="We only cook where the truck is parked — pick the pitch nearest you."
+            required
+          >
+            {(p) => (
+              <select
+                {...p}
+                name="pitch"
+                value={pitchId}
+                onChange={(e) => setPitchId(e.target.value)}
+                className={fieldClasses}
+              >
+                {pitches.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.name}, {option.area} — {option.days}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
+        ) : (
+          <div className="space-y-2">
+            <input type="hidden" name="pitch" value={pitch.id} />
+            <p className="text-[0.9375rem] font-medium">Collection point</p>
+            <p className="flex items-center gap-2">
+              <Pin size={18} className="shrink-0 text-gold" />
+              {pitch.name}
+            </p>
+          </div>
+        )}
 
         <div className="grid gap-8 sm:grid-cols-2">
           <Field id="date" label="Date" error={errors.date} required>

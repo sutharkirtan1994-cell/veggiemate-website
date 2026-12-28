@@ -48,17 +48,6 @@ export interface Pitch {
 
 export const pitches: Pitch[] = [
   {
-    id: "crimea-park",
-    name: "Crimea Park",
-    area: "Morley",
-    days: "Wednesday and Friday",
-    // TODO(kirtan): trading hours for Crimea Park are not confirmed —
-    // these are assumed evening hours. Correct before launch.
-    hours: "17:00 – 21:00",
-    slots: slots("17:00", "20:30"),
-    note: "Hours to be confirmed.",
-  },
-  {
     id: "scarborough",
     name: "Scarborough Food Market",
     area: "Scarborough",
@@ -66,15 +55,6 @@ export const pitches: Pitch[] = [
     // TODO(kirtan): exact start and finish not given — assumed 17:00–21:00.
     hours: "17:00 – 21:00",
     slots: slots("17:00", "20:30"),
-  },
-  {
-    id: "bardon-park",
-    name: "Bardon Park",
-    area: "Maylands",
-    days: "Saturday and Sunday",
-    hours: "10:00 – 22:00",
-    slots: slots("10:00", "21:30"),
-    note: "Our long day. Kitchen runs right through.",
   },
 ];
 

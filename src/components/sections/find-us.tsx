@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { pitches } from "@/lib/site";
 
 /**
- * A pre-order is worthless if nobody can find the truck, so the pitches are
+ * A pre-order is worthless if nobody can find the truck, so where it parks is
  * on the home page rather than buried on a page of their own.
  */
 export function FindUs() {
@@ -15,7 +15,7 @@ export function FindUs() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div>
           <Eyebrow>Find us</Eyebrow>
-          <h2 className="display-2 mt-5">Three pitches, one truck.</h2>
+          <h2 className="display-2 mt-5">One market, one truck.</h2>
           <p className="prose-measure mt-6 text-muted-foreground">
             We cook where we are parked. Check the day before you travel — if
             the weather turns we post it on Instagram first.
@@ -25,7 +25,7 @@ export function FindUs() {
           </ButtonLink>
         </div>
 
-        <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-10">
           {pitches.map((pitch) => (
             <li key={pitch.id}>
               <Pin size={22} className="text-gold" />
