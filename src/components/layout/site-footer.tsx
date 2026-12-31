@@ -77,13 +77,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p
-          aria-hidden="true"
-          className="mt-14 select-none whitespace-nowrap font-display text-[clamp(3.5rem,15.5vw,14rem)] leading-none tracking-[-0.05em] opacity-[0.07]"
-        >
-          {site.name}
-        </p>
-        <div className="rule mt-6" />
+        <div className="rule mt-14" />
         <p className="mt-8 text-sm text-muted-foreground">
           © {new Date().getFullYear()} {site.fullName}. All dishes are vegan or
           vegetarian.

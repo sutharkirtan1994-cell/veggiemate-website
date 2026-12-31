@@ -46,6 +46,5 @@ export const papdiChaat: Dish = {
       alt: "Crisp round papdi on an areca leaf plate under potato, chickpeas, sprouts, yoghurt, green and tamarind chutney, tomato, red onion, pomegranate and sev.",
     },
   ],
-  inPlatter: false,
   order: 7,
 };

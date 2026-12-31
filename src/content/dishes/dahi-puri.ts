@@ -64,6 +64,5 @@ export const dahiPuri: Dish = {
       alt: "A dark plate of small crisp puris, each filled and topped with white yoghurt, fine golden sev, pomegranate seeds, coriander and a dot of chutney.",
     },
   ],
-  inPlatter: true,
   order: 3,
 };

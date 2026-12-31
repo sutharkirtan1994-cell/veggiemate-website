@@ -1,7 +1,7 @@
 import { ArrowRight } from "@/components/icons";
 import { PlateOrbit, type OrbitPlate } from "@/components/three-d/plate-orbit";
 import { ButtonLink } from "@/components/ui/button";
-import { dishesByCategory, getDish, PLATTER_PRICE } from "@/content/dishes";
+import { dishesByCategory, getDish } from "@/content/dishes";
 import { pitches, site } from "@/lib/site";
 import { formatPrice, numberWord } from "@/lib/utils";
 
@@ -65,7 +65,7 @@ export function Hero() {
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <ButtonLink href="/order" variant="gold" size="lg">
-              Pre-order the platter, {formatPrice(PLATTER_PRICE)}
+              Pre-order now
               <ArrowRight size={18} />
             </ButtonLink>
             <ButtonLink href="/menu" variant="outline" size="lg">

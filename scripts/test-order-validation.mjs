@@ -8,7 +8,7 @@
 import { perthToday, upcomingDates, validateOrder } from "../src/lib/order-validation.ts";
 
 const ctx = {
-  orderable: ["platter", "sev-usal", "misal-pav", "raj-kachori", "jhaal-muri", "dahi-puri", "ragda-pattice"],
+  orderable: ["sev-usal", "misal-pav", "raj-kachori", "jhaal-muri", "dahi-puri", "ragda-pattice"],
   pitchIds: ["crimea-park", "bardon-park"],
   // Per-pitch: an evening-only pitch and an all-day one.
   slotsByPitch: {
@@ -19,7 +19,7 @@ const ctx = {
 };
 
 const valid = {
-  dish: "platter",
+  dish: "sev-usal",
   quantity: "2",
   pitch: "crimea-park",
   date: "2026-07-30",

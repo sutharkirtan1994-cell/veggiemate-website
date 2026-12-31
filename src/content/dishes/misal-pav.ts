@@ -71,6 +71,5 @@ export const misalPav: Dish = {
       alt: "Overhead on a dark table: a steel bowl of misal heaped with farsan and coriander, buttered pav alongside, with dishes of raw onion, green chillies and lemon around it.",
     },
   ],
-  inPlatter: true,
   order: 2,
 };

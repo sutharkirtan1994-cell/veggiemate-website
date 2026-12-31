@@ -45,6 +45,5 @@ export const ragdaSamosa: Dish = {
       alt: "A samosa broken open in hot pea ragda on an areca leaf plate, topped with green and tamarind chutney, sev, pomegranate, red onion and coriander.",
     },
   ],
-  inPlatter: false,
   order: 6,
 };

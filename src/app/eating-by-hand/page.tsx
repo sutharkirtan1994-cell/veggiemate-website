@@ -537,7 +537,7 @@ export default function EatingByHandPage() {
           you taste it.
         </p>
         <ButtonLink href="/order" variant="gold" size="lg" className="mt-10">
-          Pre-order the platter
+          Pre-order now
           <ArrowRight size={18} />
         </ButtonLink>
       </Reveal>

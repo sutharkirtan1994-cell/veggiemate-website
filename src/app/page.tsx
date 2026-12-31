@@ -2,8 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Leaf, Sprout } from "@/components/icons";
 import { Hero } from "@/components/sections/hero";
 import { DishCard } from "@/components/sections/dish-card";
-import { PlatterBand } from "@/components/sections/platter-band";
-import { CinematicBackdrop } from "@/components/media/cinematic-backdrop";
+import { AmbientVideo } from "@/components/media/ambient-video";
 import { FindUs } from "@/components/sections/find-us";
 import { Eyebrow } from "@/components/ui/badges";
 import { ButtonLink } from "@/components/ui/button";
@@ -67,8 +66,6 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <PlatterBand />
-
       {/* ---------- The promise ---------- */}
       <section
         className="border-y border-[var(--border)] bg-[var(--muted)]"
@@ -123,27 +120,20 @@ export default function HomePage() {
 
       <FindUs />
 
-      {/* ---------- Closing ---------- */}
-      <section className="act-dark relative isolate overflow-hidden">
-        <CinematicBackdrop
-          src="/video/hero-poster.webp"
-          video="/video/hero.mp4"
-          textSide="none"
-          mobileOpacity="opacity-45"
-          sizes="100vw"
-          className="lg:[&_video]:opacity-60"
-        />
-        <div className="shell relative z-30 py-32 text-center md:py-44">
-          <h2 className="display-2 mx-auto max-w-2xl">
-            Reserve a board. Turn up. Eat.
-          </h2>
-          <p className="lede mx-auto mt-7 max-w-lg text-muted-foreground">
-            Pre-orders skip the queue and nothing is charged until you collect.
-          </p>
-          <ButtonLink href="/order" variant="gold" size="lg" className="mt-10">
-            Pre-order now
-            <ArrowRight size={18} />
-          </ButtonLink>
+      {/* ---------- Closing: the film, clear, with the copy on its own card ---------- */}
+      <section className="act-dark relative isolate flex min-h-[38rem] items-end overflow-hidden lg:min-h-[min(56.25vw,calc(100svh-5rem))]">
+        <AmbientVideo src="/video/hero.mp4" />
+        <div className="shell pointer-events-none relative w-full pb-6 pt-[26rem] lg:py-12">
+          <div className="pointer-events-auto max-w-md rounded-sm bg-[var(--background)] p-7 lg:p-9">
+            <h2 className="display-3 font-display">Order ahead. Turn up. Eat.</h2>
+            <p className="mt-4 text-muted-foreground">
+              Pre-orders skip the queue and nothing is charged until you collect.
+            </p>
+            <ButtonLink href="/order" variant="gold" size="lg" className="mt-7">
+              Pre-order now
+              <ArrowRight size={18} />
+            </ButtonLink>
+          </div>
         </div>
       </section>
     </>

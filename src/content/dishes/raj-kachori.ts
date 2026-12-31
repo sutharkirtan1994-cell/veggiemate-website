@@ -65,6 +65,5 @@ export const rajKachori: Dish = {
       alt: "A single large fried kachori dome on a paper plate, buried under sev, yoghurt, green chutney and pomegranate seeds.",
     },
   ],
-  inPlatter: true,
   order: 1,
 };

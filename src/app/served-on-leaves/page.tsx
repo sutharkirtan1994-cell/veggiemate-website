@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/badges";
 import { Reveal } from "@/components/motion/reveal";
-import { LeafObject } from "@/components/three-d/leaf-object";
+import { Tilt } from "@/components/three-d/tilt";
 import { LeafPicker } from "@/components/sections/leaf-picker";
 import { CompostRace } from "@/components/sections/compost-race";
 
@@ -39,7 +40,17 @@ export default function ServedOnLeavesPage() {
             back into the ground once the meal is done.
           </p>
           </div>
-          <LeafObject shape="plate" />
+          <Tilt max={12} className="mx-auto w-[92%] max-w-[36rem]">
+            <Image
+              src="/leaves/areca-plates.webp"
+              alt="A stack of round areca palm leaf plates with one leaning against it, each with its own brown and gold leaf grain."
+              width={1185}
+              height={876}
+              priority
+              sizes="(min-width: 1024px) 36rem, 92vw"
+              className="h-auto w-full drop-shadow-2xl"
+            />
+          </Tilt>
         </div>
       </section>
 
@@ -63,7 +74,7 @@ export default function ServedOnLeavesPage() {
 
       {/* ---------- How it's made ---------- */}
       <section className="border-y border-[var(--border)] bg-[var(--muted)]">
-        <div className="shell py-24 md:py-32">
+        <div className="shell grid items-center gap-14 py-24 md:py-32 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <Reveal>
             <Eyebrow>Stitched, not stapled</Eyebrow>
             <h2 className="display-2 mt-5 max-w-2xl">
@@ -73,14 +84,24 @@ export default function ServedOnLeavesPage() {
               A sal or siali plate starts as whole leaves, hand-stitched
               together with slivers of natural fibre, then pressed into
               shape under heat — the shape holds because of the pressing,
-              not because of anything synthetic added to it. An areca spoon
-              goes through the same idea in one step: heat and pressure,
+              not because of anything synthetic added to it. An areca plate
+              or spoon goes through the same idea in one step: heat and pressure,
               nothing else.
             </p>
             <p className="prose-measure mt-5 text-lg leading-relaxed text-muted-foreground">
               Nothing is bleached, coated or chemically treated. What you're
               holding is still, structurally, a leaf.
             </p>
+          </Reveal>
+          <Reveal>
+            <Image
+              src="/leaves/green-leaf-plates.webp"
+              alt="Four round plates pressed from overlapping green and brown leaves, with the leaf veins and small stitches still visible."
+              width={1037}
+              height={1048}
+              sizes="(min-width: 1024px) 34rem, 92vw"
+              className="mx-auto h-auto w-full max-w-[34rem] drop-shadow-xl"
+            />
           </Reveal>
         </div>
       </section>
@@ -159,7 +180,7 @@ export default function ServedOnLeavesPage() {
           Except you don't have to feel bad about the bin part anymore.
         </p>
         <ButtonLink href="/order" variant="gold" size="lg" className="mt-10">
-          Pre-order the platter
+          Pre-order now
           <ArrowRight size={18} />
         </ButtonLink>
       </Reveal>

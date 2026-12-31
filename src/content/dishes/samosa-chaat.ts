@@ -42,6 +42,5 @@ export const samosaChaat: Dish = {
       alt: "Two samosas broken open on an areca leaf plate, covered with yoghurt, green and tamarind chutney, tomato, red onion, pomegranate, coriander and sev.",
     },
   ],
-  inPlatter: false,
   order: 5,
 };

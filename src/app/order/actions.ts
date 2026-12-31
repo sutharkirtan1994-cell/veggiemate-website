@@ -1,6 +1,6 @@
 "use server";
 
-import { orderChoices, PLATTER_PRICE } from "@/content/dishes";
+import { orderChoices } from "@/content/dishes";
 import { getPitch, pitches } from "@/lib/site";
 import type { OrderState } from "@/lib/order-state";
 import { perthToday, validateOrder, type OrderValues } from "@/lib/order-validation";
@@ -42,7 +42,7 @@ export async function submitOrder(
 
   const choices = orderChoices();
   const fieldErrors = validateOrder(values, {
-    orderable: ["platter", ...choices.map((c) => c.slug)],
+    orderable: choices.map((c) => c.slug),
     pitchIds: pitches.map((p) => p.id),
     slotsByPitch: Object.fromEntries(pitches.map((p) => [p.id, p.slots])),
     weekdayByPitch: Object.fromEntries(pitches.map((p) => [p.id, p.weekday])),
@@ -61,14 +61,11 @@ export async function submitOrder(
   const dish = choices.find((c) => c.slug === values.dish);
   const quantity = Number(values.quantity);
 
-  const unitPrice = values.dish === "platter" ? PLATTER_PRICE : (dish?.price ?? 0);
-  const itemName = values.dish === "platter" ? "The Veggie Mate Platter" : dish?.name;
-
   const order = {
     receivedAt: new Date().toISOString(),
-    item: itemName,
+    item: dish?.name,
     quantity,
-    estimatedTotal: unitPrice * quantity,
+    estimatedTotal: (dish?.price ?? 0) * quantity,
     collection: {
       pitch: getPitch(values.pitch)?.name,
       date: values.date,

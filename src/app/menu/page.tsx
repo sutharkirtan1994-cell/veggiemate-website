@@ -5,7 +5,6 @@ import { DishCard } from "@/components/sections/dish-card";
 import { Eyebrow } from "@/components/ui/badges";
 import { Reveal } from "@/components/motion/reveal";
 import { cn, numberWord } from "@/lib/utils";
-import { PlatterBand } from "@/components/sections/platter-band";
 
 export const metadata: Metadata = {
   title: "Menu",
@@ -32,8 +31,8 @@ export default function MenuPage() {
           Every single thing on it is vegan or vegetarian.
         </h1>
         <p className="lede prose-measure mt-7 text-muted-foreground">
-          {count} dishes, two categories, and nothing padded onto the
-          board that does not need to be there. Each one opens onto everything
+          {count} dishes, two categories, and nothing added that
+          does not need to be there. Each one opens onto everything
           we know about it: where it comes from, what is in it, and what to
           watch for if you have an allergy.
         </p>
@@ -79,8 +78,6 @@ export default function MenuPage() {
           </section>
         );
       })}
-
-      <PlatterBand />
     </>
   );
 }

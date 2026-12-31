@@ -20,7 +20,7 @@ const LEAVES: LeafOption[] = [
   {
     name: "Areca Palm Leaf",
     shape: "spoon",
-    used: "Spoons",
+    used: "Plates & spoons",
     body: "Heat-pressed from the fallen sheaths of the areca palm — not the nut, not a living leaf. Sturdy enough to sit in a hot curry without going soft, and taste-neutral, so it never fights the food.",
     fact: "Each sheath falls from the tree on its own. Nothing is cut to make one of these.",
     color: "gold",

@@ -96,6 +96,5 @@ export const sevUsal: Dish = {
     captions: "/captions/sev-usal-introduction.vtt",
     label: "Sev Usal — introduction",
   },
-  inPlatter: true,
   order: 1,
 };

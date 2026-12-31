@@ -45,7 +45,7 @@ export const jhaalMuri: Dish = {
   benefits: [
     {
       claim:
-        "The only thing on the board that is naturally gluten-free — no wheat anywhere in the bowl",
+        "The only thing on the menu that is naturally gluten-free — no wheat anywhere in the bowl",
       source: "Puffed rice (muri)",
     },
     {
@@ -63,6 +63,5 @@ export const jhaalMuri: Dish = {
       alt: "A white bowl of jhaal muri on a wooden board — puffed rice tossed with peanuts, chickpeas, chopped onion, tomato and carrot, with lemon wedges, sliced tomato and green chillies alongside.",
     },
   ],
-  inPlatter: true,
   order: 2,
 };

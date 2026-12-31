@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Field, fieldClasses } from "@/components/ui/field";
 import { submitOrder } from "@/app/order/actions";
 import { initialOrderState } from "@/lib/order-state";
-import { PLATTER_PRICE } from "@/content/dishes";
 import { perthToday, upcomingDates } from "@/lib/order-validation";
 import { getPitch, pitches, site } from "@/lib/site";
 import type { Dish } from "@/lib/types";
@@ -86,11 +85,11 @@ export function OrderForm({ dishes, preselected }: OrderFormProps) {
               <select
                 {...p}
                 name="dish"
-                defaultValue={v.dish || preselected || "platter"}
+                defaultValue={v.dish || preselected || ""}
                 className={fieldClasses}
               >
-                <option value="platter">
-                  The Veggie Mate Platter — {formatPrice(PLATTER_PRICE)}
+                <option value="" disabled>
+                  Choose a dish
                 </option>
                 {dishes.map((d) => (
                   <option key={d.slug} value={d.slug}>

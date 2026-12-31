@@ -71,6 +71,5 @@ export const ragdaPattice: Dish = {
     captions: "/captions/ragda-pattice-introduction.vtt",
     label: "Ragda Pattice — introduction",
   },
-  inPlatter: true,
   order: 4,
 };

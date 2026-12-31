@@ -239,7 +239,7 @@ export default async function DishPage({
           <Eyebrow className="text-center">The film</Eyebrow>
           <h2 className="display-2 mt-5">The story behind it</h2>
           <p className="lede mx-auto mt-6 max-w-xl text-muted-foreground">
-            Where {dish.name} comes from, and why it is on our board.
+            Where {dish.name} comes from, and why it is on our menu.
           </p>
         </div>
         <div className="mt-14">
@@ -328,7 +328,7 @@ export default async function DishPage({
       {/* ---------- Onward ---------- */}
       <Reveal as="section" className="shell py-20 md:py-28">
         <div className="rule mb-12" />
-        <h2 className="display-3 font-display">The rest of the board</h2>
+        <h2 className="display-3 font-display">The rest of the menu</h2>
         <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((other) => (
             <Link

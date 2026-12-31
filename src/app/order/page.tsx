@@ -9,7 +9,7 @@ import { pitches } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Pre-order",
   description:
-    "Reserve a platter or a dish for collection from the truck. No payment online — you pay when you collect.",
+    "Reserve your dishes for collection from the truck. No payment online — you pay when you collect.",
 };
 
 export default async function OrderPage({

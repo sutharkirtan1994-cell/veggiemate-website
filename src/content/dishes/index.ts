@@ -57,19 +57,3 @@ export function dishesByCategory(category: DishCategory): Dish[] {
     .filter((d) => d.category === category)
     .sort((a, b) => a.order - b.order);
 }
-
-export function platterDishes(): Dish[] {
-  return dishes.filter((d) => d.inPlatter);
-}
-
-/** Priced honestly against the sum of its full-size parts. */
-export function platterValue(): number {
-  return platterDishes().reduce((sum, d) => sum + d.price, 0);
-}
-
-/**
- * AUD cents. Full-price sum of the six platter dishes is $70.00. This was a
- * round placeholder for "tasting portions of the board, serves two." Confirm
- * before launch; it was not given a price explicitly.
- */
-export const PLATTER_PRICE = 4800;

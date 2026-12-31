@@ -86,7 +86,6 @@ export interface Dish {
   allergens: string[];
   images: DishImage[];
   video?: DishVideo;
-  inPlatter: boolean;
   /** Ordering within its category. */
   order: number;
 }

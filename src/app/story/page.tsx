@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/badges";
 import { TruckFigure } from "@/components/three-d/truck-figure";
 import { Reveal } from "@/components/motion/reveal";
-import { platterDishes } from "@/content/dishes";
+import { dishes } from "@/content/dishes";
 import { site } from "@/lib/site";
 import { numberWord } from "@/lib/utils";
 
@@ -35,7 +35,7 @@ const PRINCIPLES = [
   {
     n: "03",
     title: "Nothing sits waiting",
-    body: "Chaats are assembled the second you order. Thirty seconds after that the puris begin to soften and it becomes a different, lesser dish. That is why the board is short, why pre-orders are timed to a slot, and why we will politely refuse to make it early.",
+    body: "Chaats are assembled the second you order. Thirty seconds after that the puris begin to soften and it becomes a different, lesser dish. That is why the menu is short, why pre-orders are timed to a slot, and why we will politely refuse to make it early.",
   },
   {
     n: "04",
@@ -45,7 +45,8 @@ const PRINCIPLES = [
 ];
 
 export default function StoryPage() {
-  const platterCount = numberWord(platterDishes().length);
+  const word = numberWord(dishes.length);
+  const count = word.charAt(0).toUpperCase() + word.slice(1);
 
   return (
     <>
@@ -145,13 +146,11 @@ export default function StoryPage() {
           {site.slogan}.
         </p>
         <p className="lede mx-auto mt-7 max-w-lg text-muted-foreground">
-          The platter is the argument.{" "}
-          {platterCount.charAt(0).toUpperCase() + platterCount.slice(1)} dishes,
-          one board, in the order they
-          are meant to be eaten.
+          {count} dishes, all vegan or vegetarian, each one cooked or put
+          together when you order it.
         </p>
         <ButtonLink href="/order" variant="gold" size="lg" className="mt-10">
-          Pre-order the platter
+          Pre-order now
           <ArrowRight size={18} />
         </ButtonLink>
       </Reveal>
