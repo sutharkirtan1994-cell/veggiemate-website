@@ -18,6 +18,11 @@ export interface OrderEmailPayload {
   notes: string | null;
 }
 
+/** Customer text goes into an HTML email, so it is never trusted as markup. */
+function esc(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
 /**
  * Sends the pre-order to Resend's REST API directly — no SDK dependency for
  * what is a single POST request. Returns false on any failure (missing key,
@@ -63,11 +68,11 @@ export async function sendOrderEmail(order: OrderEmailPayload): Promise<boolean>
     <p style="margin:0 0 16px"><strong>${order.item}</strong> &times; ${order.quantity} — AUD $${total}</p>
     <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
       <tr><td style="padding:4px 12px 4px 0;color:#666">Collect</td><td>${order.collection.pitch ?? "—"}</td></tr>
-      <tr><td style="padding:4px 12px 4px 0;color:#666">When</td><td>${order.collection.date} at ${order.collection.slot}</td></tr>
-      <tr><td style="padding:4px 12px 4px 0;color:#666">Name</td><td>${order.customer.name}</td></tr>
-      <tr><td style="padding:4px 12px 4px 0;color:#666">Phone</td><td><a href="tel:${order.customer.phone}">${order.customer.phone}</a></td></tr>
-      <tr><td style="padding:4px 12px 4px 0;color:#666">Email</td><td><a href="mailto:${order.customer.email}">${order.customer.email}</a></td></tr>
-      <tr><td style="padding:4px 12px 4px 0;color:#666">Notes</td><td>${order.notes ?? "(none)"}</td></tr>
+      <tr><td style="padding:4px 12px 4px 0;color:#666">When</td><td>${esc(order.collection.date)} at ${esc(order.collection.slot)}</td></tr>
+      <tr><td style="padding:4px 12px 4px 0;color:#666">Name</td><td>${esc(order.customer.name)}</td></tr>
+      <tr><td style="padding:4px 12px 4px 0;color:#666">Phone</td><td><a href="tel:${esc(order.customer.phone)}">${esc(order.customer.phone)}</a></td></tr>
+      <tr><td style="padding:4px 12px 4px 0;color:#666">Email</td><td><a href="mailto:${esc(order.customer.email)}">${esc(order.customer.email)}</a></td></tr>
+      <tr><td style="padding:4px 12px 4px 0;color:#666">Notes</td><td>${esc(order.notes ?? "(none)")}</td></tr>
     </table>
   `;
 

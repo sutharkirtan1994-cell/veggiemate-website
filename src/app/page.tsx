@@ -3,6 +3,7 @@ import { ArrowRight, Leaf, Sprout } from "@/components/icons";
 import { Hero } from "@/components/sections/hero";
 import { DishCard } from "@/components/sections/dish-card";
 import { PlatterBand } from "@/components/sections/platter-band";
+import { CinematicBackdrop } from "@/components/media/cinematic-backdrop";
 import { FindUs } from "@/components/sections/find-us";
 import { Eyebrow } from "@/components/ui/badges";
 import { ButtonLink } from "@/components/ui/button";
@@ -94,9 +95,8 @@ export default function HomePage() {
           </Reveal>
 
           <p className="mt-16 max-w-2xl text-muted-foreground">
-            Every dish page carries full ingredients, allergens, nutrition per
-            serving, and what each of those ingredients actually does — each
-            claim tied to the thing that earns it.
+            Every dish page carries its full ingredients and allergens, so you
+            can decide before you reach the hatch.
           </p>
           <ButtonLink href="/menu" variant="outline" size="md" className="mt-8">
             Read a dish in full
@@ -124,8 +124,16 @@ export default function HomePage() {
       <FindUs />
 
       {/* ---------- Closing ---------- */}
-      <section className="act-dark">
-        <div className="shell py-24 text-center md:py-32">
+      <section className="act-dark relative isolate overflow-hidden">
+        <CinematicBackdrop
+          src="/video/hero-poster.webp"
+          video="/video/hero.mp4"
+          textSide="none"
+          mobileOpacity="opacity-45"
+          sizes="100vw"
+          className="lg:[&_video]:opacity-60"
+        />
+        <div className="shell relative z-30 py-32 text-center md:py-44">
           <h2 className="display-2 mx-auto max-w-2xl">
             Reserve a board. Turn up. Eat.
           </h2>

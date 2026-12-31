@@ -69,7 +69,7 @@ export function SiteHeader() {
     href.startsWith("/#") ? false : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_88%,transparent)] backdrop-blur-md">
+    <header className="act-dark sticky top-0 z-40 border-b border-[color-mix(in_srgb,var(--gold)_25%,transparent)]">
       <div className="shell flex h-20 items-center justify-between gap-6">
         <Link
           href="/"
@@ -84,16 +84,16 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-3 md:gap-8">
-          <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        <div className="flex items-center gap-3 lg:gap-8">
+          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
-                  "relative py-2 text-[0.9375rem] transition-colors duration-200 hover:text-gold",
-                  isActive(item.href) ? "text-gold" : "text-foreground",
+                  "relative py-2 text-[0.9375rem] transition-colors duration-200 hover:text-gold after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-[420ms] after:[transition-timing-function:var(--ease-lux)] hover:after:scale-x-100",
+                  isActive(item.href) ? "text-gold after:scale-x-100" : "text-foreground",
                 )}
               >
                 {item.label}
@@ -105,7 +105,7 @@ export function SiteHeader() {
             href="/order"
             variant="gold"
             size="sm"
-            className="hidden md:inline-flex"
+            className="hidden lg:inline-flex"
           >
             Pre-order
           </ButtonLink>
@@ -117,7 +117,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label="Open menu"
-            className="-mr-2 inline-flex h-12 w-12 cursor-pointer items-center justify-center text-foreground transition-colors duration-200 hover:text-gold md:hidden"
+            className="-mr-2 inline-flex h-12 w-12 cursor-pointer items-center justify-center text-foreground transition-colors duration-200 hover:text-gold lg:hidden"
           >
             <Menu size={24} />
           </button>
@@ -126,7 +126,7 @@ export function SiteHeader() {
 
       {open &&
         createPortal(
-          <div className="fixed inset-0 z-50 md:hidden">
+          <div className="fixed inset-0 z-50 lg:hidden">
             <button
               type="button"
               aria-label="Close menu"
@@ -157,13 +157,20 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={close}
                   className="border-b border-[var(--border)] py-4 font-display text-2xl text-foreground transition-colors duration-200 hover:text-gold"
                 >
                   {item.label}
                 </Link>
               ))}
 
-              <ButtonLink href="/order" variant="gold" size="lg" className="mt-8">
+              <ButtonLink
+                href="/order"
+                onClick={close}
+                variant="gold"
+                size="lg"
+                className="mt-8"
+              >
                 Pre-order
               </ButtonLink>
 

@@ -5,7 +5,7 @@
  * this needs no build step and no browser.
  */
 
-import { validateOrder } from "../src/lib/order-validation.ts";
+import { perthToday, upcomingDates, validateOrder } from "../src/lib/order-validation.ts";
 
 const ctx = {
   orderable: ["platter", "sev-usal", "misal-pav", "raj-kachori", "jhaal-muri", "dahi-puri", "ragda-pattice"],
@@ -95,6 +95,14 @@ check(
   keys({ ...valid, pitch: "moon", slot: "10:00" }),
   ["pitch"],
 );
+/* ---------------- Trading days ---------------- */
+const thursdayOnly = { ...ctx, weekdayByPitch: { "crimea-park": 4 } };
+check("a Thursday is accepted at a Thursday pitch", validateOrder(valid, thursdayOnly), {});
+check("a Friday is rejected at a Thursday pitch", Object.keys(validateOrder({ ...valid, date: "2026-07-31" }, thursdayOnly)), ["date"]);
+check("upcoming dates are Thursdays, starting today", upcomingDates("2026-07-30", 4, 2), ["2026-07-30", "2026-08-06"]);
+check("upcoming dates cross a year end", upcomingDates("2027-01-01", 4, 1), ["2027-01-07"]);
+check("today follows Perth, not UTC", perthToday(new Date("2026-07-29T20:00:00Z")), "2026-07-30");
+
 check("notes are optional", keys({ ...valid, notes: "" }), []);
 
 console.log(failures ? `\n${failures} FAILING` : "\nAll passed");

@@ -90,6 +90,12 @@ export const sevUsal: Dish = {
       alt: "A steel plate of dark sev usal, piled high with fine golden sev, raw onion and coriander.",
     },
   ],
+  video: {
+    src: "/video/sev-usal-introduction.mp4",
+    poster: "/dishes/sev-usal.webp",
+    captions: "/captions/sev-usal-introduction.vtt",
+    label: "Sev Usal — introduction",
+  },
   inPlatter: true,
   order: 1,
 };

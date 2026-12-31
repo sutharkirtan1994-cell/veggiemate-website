@@ -61,7 +61,7 @@ export function SiteFooter() {
             </ul>
 
             <nav aria-label="Footer" className="mt-8">
-              <ul className="space-y-1">
+              <ul className="grid grid-cols-2 gap-x-6">
                 {[...nav, { href: "/order", label: "Pre-order" }].map((item) => (
                   <li key={item.href}>
                     <Link
@@ -77,7 +77,13 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="rule mt-16" />
+        <p
+          aria-hidden="true"
+          className="mt-14 select-none whitespace-nowrap font-display text-[clamp(3.5rem,15.5vw,14rem)] leading-none tracking-[-0.05em] opacity-[0.07]"
+        >
+          {site.name}
+        </p>
+        <div className="rule mt-6" />
         <p className="mt-8 text-sm text-muted-foreground">
           © {new Date().getFullYear()} {site.fullName}. All dishes are vegan or
           vegetarian.

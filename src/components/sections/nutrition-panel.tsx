@@ -93,7 +93,7 @@ export function NutritionPanel({ nutrition }: { nutrition: Nutrition }) {
 
           <tr>
             <th scope="row" className="py-4 font-sans font-normal">
-              Salt
+              Sodium
             </th>
             <td className="py-4 text-right font-display text-xl tabular-nums">
               {nutrition.sodium}

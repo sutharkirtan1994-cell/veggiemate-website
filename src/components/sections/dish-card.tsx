@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "@/components/icons";
+import { Check } from "@/components/icons";
 import { Plate } from "@/components/media/plate";
 import { DietBadge, SpiceBadge } from "@/components/ui/badges";
 import type { Dish } from "@/lib/types";
-import { formatPrice } from "@/lib/utils";
+import { Tilt } from "@/components/three-d/tilt";
+import { cn, formatPrice } from "@/lib/utils";
 
 /**
  * The whole card is a single <Link>, so its accessible name is the dish name
@@ -11,7 +12,16 @@ import { formatPrice } from "@/lib/utils";
  * break keyboard traversal. Hover changes shadow and colour only, never
  * layout bounds, so cards can't nudge their neighbours in the grid.
  */
-export function DishCard({ dish }: { dish: Dish }) {
+export function DishCard({
+  dish,
+  row = false,
+  plateClassName,
+}: {
+  dish: Dish;
+  /** On a phone, lay the card out as a row so a long menu stays short. */
+  row?: boolean;
+  plateClassName?: string;
+}) {
   // "Butter Sev Usal" -> "Butter"
   const variantLabels = (dish.variants ?? []).map((v) =>
     v.name.replace(dish.name, "").trim(),
@@ -20,16 +30,24 @@ export function DishCard({ dish }: { dish: Dish }) {
   return (
     <Link
       href={`/menu/${dish.slug}`}
-      className="group flex flex-col rounded-sm outline-offset-4 transition-shadow duration-[420ms] [transition-timing-function:var(--ease-lux)]"
+      className={cn(
+        "group flex h-full rounded-sm outline-offset-4",
+        row ? "gap-5 sm:flex-col sm:gap-0" : "flex-col",
+      )}
     >
-      <Plate
-        image={dish.images[0]}
-        label={dish.name}
-        ratio="portrait"
-        className="shadow-[var(--shadow-sm)] transition-shadow duration-[420ms] group-hover:shadow-[var(--shadow-lg)]"
-      />
+      <Tilt className={row ? "w-28 shrink-0 sm:w-full" : undefined}>
+        <Plate
+          image={dish.images[0]}
+          label={dish.name}
+          ratio="portrait"
+          className={cn(
+            "shadow-[var(--shadow-sm)] transition-shadow duration-[420ms] group-hover:shadow-[var(--shadow-lg)]",
+            plateClassName,
+          )}
+        />
+      </Tilt>
 
-      <div className="flex flex-1 flex-col pt-6">
+      <div className={cn("flex min-w-0 flex-1 flex-col", row ? "sm:pt-6" : "pt-6")}>
         <div className="flex items-baseline justify-between gap-4">
           <h3 className="font-display text-2xl leading-tight transition-colors duration-200 group-hover:text-gold">
             {dish.name}
@@ -68,14 +86,6 @@ export function DishCard({ dish }: { dish: Dish }) {
           <DietBadge diet={dish.diet} />
           <SpiceBadge level={dish.spiceLevel} />
         </div>
-
-        <span className="mt-5 inline-flex items-center gap-2 text-[0.9375rem] text-gold">
-          Flavour, ingredients and nutrition
-          <ArrowRight
-            size={16}
-            className="transition-transform duration-[420ms] [transition-timing-function:var(--ease-lux)] group-hover:translate-x-1"
-          />
-        </span>
       </div>
     </Link>
   );

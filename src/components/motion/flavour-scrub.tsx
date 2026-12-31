@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -16,7 +16,14 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * The notes are fully visible in the DOM before GSAP touches anything, so
  * no-JS, reduced-motion and crawlers all get the complete list.
  */
-export function FlavourScrub({ notes }: { notes: string[] }) {
+export function FlavourScrub({
+  notes,
+  children,
+}: {
+  notes: string[];
+  /** The heading. Pinned with the notes, so it never scrolls away from them. */
+  children?: ReactNode;
+}) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
 
@@ -38,8 +45,8 @@ export function FlavourScrub({ notes }: { notes: string[] }) {
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: section,
-              start: "top top",
-              end: "+=120%",
+              start: "center center",
+              end: "+=70%",
               scrub: 1,
               pin: true,
               // Pinning needs a settled layout; fonts change heights.
@@ -74,7 +81,8 @@ export function FlavourScrub({ notes }: { notes: string[] }) {
   );
 
   return (
-    <div ref={sectionRef} className="lg:flex lg:min-h-screen lg:flex-col lg:justify-center">
+    <div ref={sectionRef}>
+      {children && <div className="mb-14">{children}</div>}
       <span
         aria-hidden="true"
         className="hidden h-px w-full origin-left bg-gold opacity-60 lg:block"
@@ -83,7 +91,7 @@ export function FlavourScrub({ notes }: { notes: string[] }) {
       <div className="grid gap-x-10 gap-y-12 pt-0 sm:grid-cols-2 lg:grid-cols-4 lg:pt-16">
         {notes.map((note, i) => (
           <div key={note} data-note>
-            <p className="font-display text-5xl text-gold opacity-70 tabular-nums">
+            <p className="font-display text-5xl text-gold lg:text-7xl tabular-nums">
               {String(i + 1).padStart(2, "0")}
             </p>
             <div className="rule my-5" />

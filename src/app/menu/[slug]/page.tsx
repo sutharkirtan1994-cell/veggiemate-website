@@ -7,8 +7,9 @@ import { Plate } from "@/components/media/plate";
 import { DietBadge, Eyebrow, SpiceBadge } from "@/components/ui/badges";
 import { ButtonLink } from "@/components/ui/button";
 import { NutritionPanel } from "@/components/sections/nutrition-panel";
-import { DishVideo } from "@/components/media/dish-video";
+import { VideoPlayer } from "@/components/media/video-player";
 import { Reveal } from "@/components/motion/reveal";
+import { Tilt } from "@/components/three-d/tilt";
 import { FlavourScrub } from "@/components/motion/flavour-scrub";
 import { formatPrice } from "@/lib/utils";
 
@@ -58,14 +59,16 @@ export default async function DishPage({
           </Link>
 
           <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
-            <Plate
-              image={dish.images[0]}
-              label={dish.name}
-              ratio="square"
-              priority
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="shadow-[var(--shadow-lg)]"
-            />
+            <Tilt max={9}>
+              <Plate
+                image={dish.images[0]}
+                label={dish.name}
+                ratio="square"
+                priority
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="shadow-[var(--shadow-lg)]"
+              />
+            </Tilt>
 
             <div>
               {dish.origin && <Eyebrow>{dish.origin}</Eyebrow>}
@@ -219,32 +222,31 @@ export default async function DishPage({
       {dish.flavourNotes && dish.flavourNotes.length > 0 && (
         <section className="act-dark" aria-labelledby="flavour-heading">
           <div className="shell py-20 md:py-28">
-            <Eyebrow>What it tastes like</Eyebrow>
-            <h2 id="flavour-heading" className="display-2 mt-5 max-w-2xl">
-              In the order it arrives
-            </h2>
-
-            <div className="mt-14">
-              <FlavourScrub notes={dish.flavourNotes} />
-            </div>
+            <FlavourScrub notes={dish.flavourNotes}>
+              <Eyebrow>What it tastes like</Eyebrow>
+              <h2 id="flavour-heading" className="display-2 mt-5 max-w-2xl">
+                In the order it arrives
+              </h2>
+            </FlavourScrub>
           </div>
         </section>
       )}
 
-      {/* ---------- Video (renders a still until footage lands) ---------- */}
+      {/* ---------- Video, once there is one ---------- */}
+      {dish.video && (
       <Reveal as="section" className="shell py-20 md:py-28">
         <div className="mx-auto max-w-4xl text-center">
-          <Eyebrow className="text-center">How we make it</Eyebrow>
-          <h2 className="display-2 mt-5">Watch it come together</h2>
+          <Eyebrow className="text-center">The film</Eyebrow>
+          <h2 className="display-2 mt-5">The story behind it</h2>
           <p className="lede mx-auto mt-6 max-w-xl text-muted-foreground">
-            No edits, no music, no hands but ours. Just the dish being built the
-            way it is built every service.
+            Where {dish.name} comes from, and why it is on our board.
           </p>
         </div>
         <div className="mt-14">
-          <DishVideo video={dish.video} label={dish.name} />
+          <VideoPlayer video={dish.video} />
         </div>
       </Reveal>
+      )}
 
       {/* ---------- Contains + nutrition + benefits ---------- */}
       <section
@@ -332,13 +334,21 @@ export default async function DishPage({
             <Link
               key={other.slug}
               href={`/menu/${other.slug}`}
-              className="group flex items-start justify-between gap-6 border-b border-[var(--border)] pb-6"
+              className="group flex items-start gap-5 border-b border-[var(--border)] pb-6"
             >
-              <span>
+              <span className="w-[4.5rem] shrink-0">
+                <Plate
+                  image={{ ...other.images[0], alt: "" }}
+                  label={other.name}
+                  ratio="square"
+                  sizes="72px"
+                />
+              </span>
+              <span className="flex-1">
                 <span className="block font-display text-2xl transition-colors duration-200 group-hover:text-gold">
                   {other.name}
                 </span>
-                <span className="mt-2 block text-muted-foreground">
+                <span className="mt-1 block text-[0.9375rem] text-muted-foreground">
                   {other.tagline}
                 </span>
               </span>

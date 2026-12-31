@@ -53,7 +53,8 @@ export function Plate({
           fill
           priority={priority}
           sizes={sizes}
-          className="object-cover"
+          className="object-cover transition-[scale] duration-[680ms] [transition-timing-function:var(--ease-lux)] group-hover:[scale:1.04]"
+          style={image.zoom ? { transform: `scale(${image.zoom})` } : undefined}
         />
       ) : (
         <Placeholder label={label} alt={image.alt} />

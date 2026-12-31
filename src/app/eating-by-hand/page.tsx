@@ -210,14 +210,14 @@ export default function EatingByHandPage() {
           one of five elements, and when all five meet around a mouthful,
           that's not incidental — it's a specific gesture, used for almost
           every bite in an Indian meal, from a baby's first taste of rice to
-          a wedding feast. The palm stays out of it entirely. Only the
-          fingertips ever touch the food.
+          a wedding feast. The middle of the palm stays out of it. The
+          fingertips do the work.
         </p>
 
         <div className="mt-16 grid gap-x-20 gap-y-16 lg:grid-cols-2">
           {FIVE_ELEMENTS.map((f) => (
             <Reveal key={f.n}>
-              <p className="font-display text-6xl text-gold opacity-60 tabular-nums">
+              <p className="font-display text-6xl text-gold tabular-nums">
                 {f.n}
               </p>
               <div className="rule my-7" />
@@ -280,7 +280,7 @@ export default function EatingByHandPage() {
           <Reveal className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {CASCADE.map((c) => (
               <div key={c.n}>
-                <p className="font-display text-4xl text-gold opacity-60 tabular-nums">
+                <p className="font-display text-4xl text-gold tabular-nums">
                   {c.n}
                 </p>
                 <div className="rule my-4" />
@@ -439,7 +439,7 @@ export default function EatingByHandPage() {
               It changes with the dish.
             </h2>
             <p className="prose-measure mt-7 text-lg leading-relaxed text-muted-foreground">
-              None of it ever touches the palm. That isn't a rule kept for
+              None of it is meant to reach the middle of the palm. That isn't a rule kept for
               show — it's the difference between eating and just getting
               food into your mouth.
             </p>

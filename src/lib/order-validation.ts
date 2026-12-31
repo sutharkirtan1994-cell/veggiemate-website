@@ -28,12 +28,34 @@ export interface ValidationContext {
    * here, or the customer turns up to a closed hatch.
    */
   slotsByPitch: Record<string, string[]>;
+  /** Trading day per pitch id, 0 = Sunday. */
+  weekdayByPitch?: Record<string, number>;
   /** ISO yyyy-mm-dd. Injected so tests aren't time-dependent. */
   today: string;
 }
 
 /** Loose on purpose — real addresses are stranger than most regexes allow. */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function weekdayOf(iso: string): number {
+  return new Date(`${iso}T00:00:00Z`).getUTCDay();
+}
+
+/** Today in Perth. The server runs on UTC, eight hours behind the truck. */
+export function perthToday(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth" }).format(now);
+}
+
+/** The next `count` trading dates on or after `today`, as yyyy-mm-dd. */
+export function upcomingDates(today: string, weekday: number, count: number): string[] {
+  const d = new Date(`${today}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + ((weekday - d.getUTCDay() + 7) % 7));
+  return Array.from({ length: count }, () => {
+    const iso = d.toISOString().slice(0, 10);
+    d.setUTCDate(d.getUTCDate() + 7);
+    return iso;
+  });
+}
 
 export function validateOrder(
   v: OrderValues,
@@ -58,6 +80,11 @@ export function validateOrder(
     errors.date = "Choose a collection date.";
   } else if (v.date < ctx.today) {
     errors.date = "That date has passed. Pick today or later.";
+  } else {
+    const weekday = ctx.weekdayByPitch?.[v.pitch];
+    if (weekday !== undefined && weekdayOf(v.date) !== weekday) {
+      errors.date = "We are not trading that day. Pick another date.";
+    }
   }
 
   // Only meaningful once the pitch itself is valid.

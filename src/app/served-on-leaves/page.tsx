@@ -3,6 +3,7 @@ import { ArrowRight } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/badges";
 import { Reveal } from "@/components/motion/reveal";
+import { LeafObject } from "@/components/three-d/leaf-object";
 import { LeafPicker } from "@/components/sections/leaf-picker";
 import { CompostRace } from "@/components/sections/compost-race";
 
@@ -25,7 +26,8 @@ export default function ServedOnLeavesPage() {
               "radial-gradient(65% 60% at 80% 10%, color-mix(in srgb, var(--gold) 14%, transparent) 0%, transparent 70%)",
           }}
         />
-        <div className="shell relative py-28 md:py-40">
+        <div className="shell relative grid items-center gap-14 py-20 lg:grid-cols-[1.15fr_1fr] lg:py-24">
+          <div>
           <Eyebrow>No plastic, ever</Eyebrow>
           <h1 className="display-1 mt-8 max-w-4xl">
             Served <span className="italic text-gold">on leaves.</span>
@@ -36,11 +38,13 @@ export default function ServedOnLeavesPage() {
             India — pressed or stitched into shape, and built to go straight
             back into the ground once the meal is done.
           </p>
+          </div>
+          <LeafObject shape="plate" />
         </div>
       </section>
 
       {/* ---------- Three leaves ---------- */}
-      <section className="shell py-24 md:py-32" aria-labelledby="leaves">
+      <section className="shell overflow-x-clip py-24 md:py-32" aria-labelledby="leaves">
         <Eyebrow>Three leaves, three jobs</Eyebrow>
         <h2 id="leaves" className="display-2 mt-5 max-w-2xl">
           Not one material doing everything.

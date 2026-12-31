@@ -12,7 +12,8 @@ import type { DishVideo } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "What's cooking",
-  description: "The story behind the dish.",
+  description:
+    "Short films on the dishes we grew up with: sev usal, ragda pattice, jhal muri, and dosa and idli.",
 };
 
 interface DishFilm {

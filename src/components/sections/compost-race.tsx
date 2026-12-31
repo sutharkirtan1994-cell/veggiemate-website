@@ -118,8 +118,8 @@ export function CompostRace() {
                 This is the actual reason, not a marketing line —{" "}
               </span>
               <span className="text-muted-foreground">
-                every fork we hand out is one less of these sitting in the
-                ground in the year 2426.
+                every leaf spoon we hand out is one plastic fork fewer in
+                the ground in the year 2426.
               </span>
             </span>
           </p>

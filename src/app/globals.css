@@ -277,6 +277,19 @@
     }
   }
 
+  /* A leaf object turning over into view when its tab is chosen. */
+  @media (prefers-reduced-motion: no-preference) {
+    .leaf-turn {
+      animation: leaf-turn 0.9s var(--ease-lux);
+    }
+  }
+  @keyframes leaf-turn {
+    from {
+      opacity: 0;
+      transform: rotateY(-70deg) scale(0.92);
+    }
+  }
+
   /* A couple of soft pulses to invite a first tap — stops on its own. */
   @media (prefers-reduced-motion: no-preference) {
     .invite-pulse {

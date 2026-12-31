@@ -64,7 +64,20 @@ export function AmbientVideo({
     if (conn?.saveData) return;
     if (conn?.effectiveType && /(^|-)(2g|3g)$/.test(conn.effectiveType)) return;
 
-    setEnabled(true);
+    // Fetched only as it nears the viewport, so a visitor who never scrolls
+    // this far never downloads it.
+    const el = wrapRef.current;
+    if (!el) return;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        setEnabled(true);
+      },
+      { rootMargin: "400px" },
+    );
+    near.observe(el);
+    return () => near.disconnect();
   }, []);
 
   // Pause off-screen, and recover from anything that stopped playback —

@@ -3,6 +3,7 @@ import { ArrowRight } from "@/components/icons";
 import { Plate } from "@/components/media/plate";
 import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/badges";
+import { TruckFigure } from "@/components/three-d/truck-figure";
 import { Reveal } from "@/components/motion/reveal";
 import { platterDishes } from "@/content/dishes";
 import { site } from "@/lib/site";
@@ -58,7 +59,8 @@ export default function StoryPage() {
               "radial-gradient(65% 60% at 80% 10%, color-mix(in srgb, var(--gold) 14%, transparent) 0%, transparent 70%)",
           }}
         />
-        <div className="shell relative py-28 md:py-40">
+        <div className="shell relative grid items-center gap-12 py-20 lg:grid-cols-[1.25fr_1fr] lg:py-28">
+          <div>
           <Eyebrow>Our story</Eyebrow>
           <h1 className="display-1 mt-8 max-w-4xl">
             Where organic
@@ -72,6 +74,8 @@ export default function StoryPage() {
             of it came from. We wanted both, so we built a truck and did it the
             hard way.
           </p>
+          </div>
+          <TruckFigure className="mx-auto max-w-[34rem]" />
         </div>
       </section>
 
@@ -83,7 +87,7 @@ export default function StoryPage() {
         <div className="grid gap-x-20 gap-y-20 lg:grid-cols-2">
           {PRINCIPLES.map((p) => (
             <Reveal key={p.n}>
-              <p className="font-display text-6xl text-gold opacity-60 tabular-nums">
+              <p className="font-display text-6xl text-gold tabular-nums">
                 {p.n}
               </p>
               <div className="rule my-7" />

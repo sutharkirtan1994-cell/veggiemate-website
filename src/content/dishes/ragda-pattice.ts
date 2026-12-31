@@ -61,9 +61,16 @@ export const ragdaPattice: Dish = {
   images: [
     {
       src: "/dishes/ragda-pattice.jpg",
+      zoom: 1.45,
       alt: "Two golden potato pattice under a thin white-pea ragda, topped with green and brown chutneys, raw onion and sev.",
     },
   ],
+  video: {
+    src: "/video/ragda-pattice-introduction.mp4",
+    poster: "/dishes/ragda-pattice.jpg",
+    captions: "/captions/ragda-pattice-introduction.vtt",
+    label: "Ragda Pattice — introduction",
+  },
   inPlatter: true,
   order: 4,
 };

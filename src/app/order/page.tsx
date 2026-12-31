@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Clock, Pin } from "@/components/icons";
 import { OrderForm } from "@/components/sections/order-form";
+import { TruckFigure } from "@/components/three-d/truck-figure";
 import { Eyebrow } from "@/components/ui/badges";
 import { orderChoices } from "@/content/dishes";
 import { pitches } from "@/lib/site";
@@ -36,7 +37,8 @@ export default async function OrderPage({
         </div>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-sm border border-[var(--border)] bg-[var(--muted)] p-8">
+          <div className="act-dark rounded-sm p-8 shadow-[var(--shadow-lg)]">
+            <TruckFigure className="mb-6" />
             <h2 className="eyebrow text-muted-foreground">Where we are</h2>
             <ul className="mt-7 space-y-8">
               {pitches.map((pitch) => (

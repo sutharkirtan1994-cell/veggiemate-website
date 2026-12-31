@@ -3,7 +3,7 @@
 import { orderChoices, PLATTER_PRICE } from "@/content/dishes";
 import { getPitch, pitches } from "@/lib/site";
 import type { OrderState } from "@/lib/order-state";
-import { validateOrder, type OrderValues } from "@/lib/order-validation";
+import { perthToday, validateOrder, type OrderValues } from "@/lib/order-validation";
 import { sendOrderEmail } from "@/lib/send-order-email";
 
 export async function submitOrder(
@@ -45,7 +45,8 @@ export async function submitOrder(
     orderable: ["platter", ...choices.map((c) => c.slug)],
     pitchIds: pitches.map((p) => p.id),
     slotsByPitch: Object.fromEntries(pitches.map((p) => [p.id, p.slots])),
-    today: new Date().toISOString().slice(0, 10),
+    weekdayByPitch: Object.fromEntries(pitches.map((p) => [p.id, p.weekday])),
+    today: perthToday(),
   });
 
   if (Object.keys(fieldErrors).length > 0) {

@@ -43,7 +43,6 @@ export function VideoPlayer({ video }: { video: DishVideo }) {
       <video
         ref={videoRef}
         src={video.src}
-        poster={video.poster}
         preload="none"
         playsInline
         controls={started}

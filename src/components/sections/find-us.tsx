@@ -2,6 +2,7 @@ import { Clock, Pin } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/badges";
 import { Reveal } from "@/components/motion/reveal";
+import { TruckFigure } from "@/components/three-d/truck-figure";
 import { pitches } from "@/lib/site";
 
 /**
@@ -12,10 +13,14 @@ export function FindUs() {
   return (
     <Reveal as="section" id="find-us" className="shell py-20 md:py-28">
       <div className="rule mb-14" />
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+      <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1fr_0.75fr_1.45fr] lg:items-center lg:gap-12">
         <div>
           <Eyebrow>Find us</Eyebrow>
-          <h2 className="display-2 mt-5">One market, one truck.</h2>
+          <h2 className="display-2 mt-5">
+            One market,
+            <br />
+            one truck.
+          </h2>
           <p className="prose-measure mt-6 text-muted-foreground">
             We cook where we are parked. Check the day before you travel — if
             the weather turns we post it on Instagram first.
@@ -46,6 +51,8 @@ export function FindUs() {
             </li>
           ))}
         </ul>
+
+        <TruckFigure className="md:col-span-2 lg:col-span-1" />
       </div>
     </Reveal>
   );

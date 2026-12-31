@@ -17,10 +17,9 @@ const VOLUME = 0.28;
  * around it. What follows is the closest thing to "plays automatically" that
  * is actually possible:
  *
- *   1. try to play the instant the element exists — this succeeds silently
- *      for returning visitors the browser already trusts;
- *   2. otherwise, start on the visitor's very first pointer or key event
- *      anywhere on the page — the earliest instant sound is permitted.
+ *   start on the visitor's very first pointer or key event anywhere on the
+ *   page — the earliest instant sound is permitted. The file is 1.4 MB, so it
+ *   is not downloaded until then.
  *
  * That first click used to require pressing the button TWICE. The bug: the
  * button toggled a boolean (`on`) that represented *intent*, and rendered its
@@ -72,9 +71,7 @@ export function AmbienceToggle() {
       }
     };
 
-    tryPlay();
-
-    // A background bonus: audio can start on the first interaction with
+    // Audio can start on the first interaction with
     // anything on the page, not only the speaker button. Each listener
     // detaches itself once the audio is actually playing.
     const GESTURES = ["pointerdown", "keydown", "touchend"] as const;
@@ -109,7 +106,7 @@ export function AmbienceToggle() {
         ref={audioRef}
         src={TRACK}
         loop
-        preload="auto"
+        preload="none"
         aria-hidden="true"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -121,7 +118,7 @@ export function AmbienceToggle() {
         aria-pressed={playing}
         title={playing ? "Turn music off" : "Turn music on"}
         className={cn(
-          "fixed bottom-5 left-5 z-40 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full",
+          "fixed bottom-4 right-4 z-30 inline-flex h-11 w-11 lg:left-5 lg:right-auto cursor-pointer items-center justify-center rounded-full",
           "border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_55%,transparent)] text-foreground backdrop-blur-sm",
           "opacity-55 transition-[opacity,color,border-color] duration-200 [transition-timing-function:var(--ease-lux)]",
           "hover:opacity-100 hover:border-[var(--gold)] hover:text-gold",

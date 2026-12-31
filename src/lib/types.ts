@@ -23,6 +23,8 @@ export interface Benefit {
 }
 
 export interface DishImage {
+  /** Crops in past a distracting background. 1 is the whole frame. */
+  zoom?: number;
   /** Omit until real photography exists — the Plate component handles it. */
   src?: string;
   alt: string;

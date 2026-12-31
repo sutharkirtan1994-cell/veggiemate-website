@@ -2,11 +2,13 @@
 
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Leaf } from "@/components/icons";
+import { LeafObject, type LeafShape } from "@/components/three-d/leaf-object";
 import { cn } from "@/lib/utils";
 
 type LeafColor = "gold" | "herb" | "chilli";
 
 interface LeafOption {
+  shape: LeafShape;
   name: string;
   used: string;
   body: string;
@@ -17,6 +19,7 @@ interface LeafOption {
 const LEAVES: LeafOption[] = [
   {
     name: "Areca Palm Leaf",
+    shape: "spoon",
     used: "Spoons",
     body: "Heat-pressed from the fallen sheaths of the areca palm — not the nut, not a living leaf. Sturdy enough to sit in a hot curry without going soft, and taste-neutral, so it never fights the food.",
     fact: "Each sheath falls from the tree on its own. Nothing is cut to make one of these.",
@@ -24,6 +27,7 @@ const LEAVES: LeafOption[] = [
   },
   {
     name: "Sal Leaf",
+    shape: "plate",
     used: "Plates",
     body: "Broad, naturally rigid leaves gathered by forest communities in eastern India, hand-stitched into shape and pressed flat under heat. What most of our mains get served on.",
     fact: "Every plate is stitched by hand, leaf by leaf — no two are perfectly identical.",
@@ -31,6 +35,7 @@ const LEAVES: LeafOption[] = [
   },
   {
     name: "Siali Leaf",
+    shape: "bowl",
     used: "Bowls & curries",
     body: "A lighter, more flexible leaf from the same region, stitched into bowls shaped to hold a gravy or chutney without buckling.",
     fact: "Flexible enough to fold and shape before pressing, which is exactly what makes it bowl-shaped instead of flat.",
@@ -77,6 +82,9 @@ export function LeafPicker() {
             }}
             type="button"
             role="tab"
+            id={`leaf-tab-${i}`}
+            aria-controls="leaf-panel"
+            tabIndex={i === active ? 0 : -1}
             aria-selected={i === active}
             onClick={() => go(i)}
             style={
@@ -102,7 +110,16 @@ export function LeafPicker() {
         ))}
       </div>
 
-      <div key={active} className="fade-in-fast mt-10 max-w-2xl">
+      <div
+        id="leaf-panel"
+        role="tabpanel"
+        aria-labelledby={`leaf-tab-${active}`}
+        className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16"
+      >
+        <div key={leaf.shape} className="lg:order-last">
+          <LeafObject shape={leaf.shape} />
+        </div>
+      <div key={active} className="fade-in-fast max-w-2xl">
         <p className="eyebrow" style={{ color: `var(--${leaf.color})` }}>
           {leaf.used}
         </p>
@@ -149,6 +166,7 @@ export function LeafPicker() {
             <ArrowRight size={16} />
           </button>
         </div>
+      </div>
       </div>
     </div>
   );

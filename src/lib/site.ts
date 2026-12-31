@@ -2,6 +2,7 @@ export const site = {
   name: "Veggie Mate",
   fullName: "Veggie Mate Superfood",
   slogan: "Crafted with Care and Spice",
+  url: "https://www.veggiematefoodtruck.au",
   city: "Perth",
   region: "Western Australia",
   description:
@@ -36,6 +37,8 @@ export interface Pitch {
   name: string;
   area: string;
   days: string;
+  /** Trading day, 0 = Sunday. Orders for any other day are refused. */
+  weekday: number;
   hours: string;
   /**
    * Collection times offered at this pitch. Per-pitch rather than global —
@@ -52,6 +55,7 @@ export const pitches: Pitch[] = [
     name: "Scarborough Food Market",
     area: "Scarborough",
     days: "Thursday evening",
+    weekday: 4,
     // TODO(kirtan): exact start and finish not given — assumed 17:00–21:00.
     hours: "17:00 – 21:00",
     slots: slots("17:00", "20:30"),

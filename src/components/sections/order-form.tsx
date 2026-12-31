@@ -7,6 +7,7 @@ import { Field, fieldClasses } from "@/components/ui/field";
 import { submitOrder } from "@/app/order/actions";
 import { initialOrderState } from "@/lib/order-state";
 import { PLATTER_PRICE } from "@/content/dishes";
+import { perthToday, upcomingDates } from "@/lib/order-validation";
 import { getPitch, pitches, site } from "@/lib/site";
 import type { Dish } from "@/lib/types";
 import { formatPrice } from "@/lib/utils";
@@ -26,6 +27,7 @@ export function OrderForm({ dishes, preselected }: OrderFormProps) {
   // Collection times depend on the pitch, so the pitch has to be state.
   const [pitchId, setPitchId] = useState(pitches[0].id);
   const pitch = getPitch(pitchId) ?? pitches[0];
+  const dates = upcomingDates(perthToday(), pitch.weekday, 8);
   const statusRef = useRef<HTMLDivElement>(null);
   const errors = state.fieldErrors;
 
@@ -160,14 +162,26 @@ export function OrderForm({ dishes, preselected }: OrderFormProps) {
         <div className="grid gap-8 sm:grid-cols-2">
           <Field id="date" label="Date" error={errors.date} required>
             {(p) => (
-              <input
+              <select
                 {...p}
                 name="date"
-                type="date"
-                defaultValue={v.date}
-                min={new Date().toISOString().slice(0, 10)}
+                defaultValue={
+                  v.date && dates.includes(v.date) ? v.date : dates[0]
+                }
+                key={pitch.id}
                 className={fieldClasses}
-              />
+              >
+                {dates.map((date) => (
+                  <option key={date} value={date}>
+                    {new Intl.DateTimeFormat("en-AU", {
+                      weekday: "long",
+                      day: "numeric",
+                      month: "long",
+                      timeZone: "UTC",
+                    }).format(new Date(`${date}T00:00:00Z`))}
+                  </option>
+                ))}
+              </select>
             )}
           </Field>
 
