@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "@/components/icons";
+import { ArrowRight, Check } from "@/components/icons";
 import { Plate } from "@/components/media/plate";
 import { DietBadge, SpiceBadge } from "@/components/ui/badges";
 import type { Dish } from "@/lib/types";
@@ -12,6 +12,11 @@ import { formatPrice } from "@/lib/utils";
  * layout bounds, so cards can't nudge their neighbours in the grid.
  */
 export function DishCard({ dish }: { dish: Dish }) {
+  // "Butter Sev Usal" -> "Butter"
+  const variantLabels = (dish.variants ?? []).map((v) =>
+    v.name.replace(dish.name, "").trim(),
+  );
+
   return (
     <Link
       href={`/menu/${dish.slug}`}
@@ -46,6 +51,18 @@ export function DishCard({ dish }: { dish: Dish }) {
         )}
 
         <p className="mt-3 flex-1 text-muted-foreground">{dish.tagline}</p>
+
+        {dish.unlimited && (
+          <p className="mt-4 flex items-center gap-2 text-[0.9375rem] font-medium text-gold">
+            <Check size={16} className="shrink-0" />
+            {dish.unlimited}
+          </p>
+        )}
+        {variantLabels.length > 0 && (
+          <p className="mt-1 text-sm text-muted-foreground">
+            {variantLabels.join(" and ")} versions too
+          </p>
+        )}
 
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
           <DietBadge diet={dish.diet} />

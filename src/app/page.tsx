@@ -15,7 +15,8 @@ export default function HomePage() {
 
   // Computed, not typed in — the vegan/vegetarian split has already drifted
   // out from under hand-written copy once this menu.
-  const veganCount = numberWord(dishes.filter((d) => d.diet === "vegan").length);
+  const veganWord = numberWord(dishes.filter((d) => d.diet === "vegan").length);
+  const veganCount = veganWord.charAt(0).toUpperCase() + veganWord.slice(1);
 
   const PROMISES = [
     {

@@ -18,7 +18,8 @@ import { formatPrice, numberWord } from "@/lib/utils";
  * green-black ground measures 16.29:1 either way.
  */
 export function Hero() {
-  const chaatCount = numberWord(dishesByCategory("chaats").length);
+  const chaats = numberWord(dishesByCategory("chaats").length);
+  const chaatCount = chaats.charAt(0).toUpperCase() + chaats.slice(1);
 
   return (
     <section className="act-dark relative isolate overflow-hidden">

@@ -4,7 +4,9 @@ import { Plate } from "@/components/media/plate";
 import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/badges";
 import { Reveal } from "@/components/motion/reveal";
+import { platterDishes } from "@/content/dishes";
 import { site } from "@/lib/site";
+import { numberWord } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Story",
@@ -42,6 +44,8 @@ const PRINCIPLES = [
 ];
 
 export default function StoryPage() {
+  const platterCount = numberWord(platterDishes().length);
+
   return (
     <>
       {/* ---------- Editorial opening: no CTA, no buttons ---------- */}
@@ -137,7 +141,9 @@ export default function StoryPage() {
           {site.slogan}.
         </p>
         <p className="lede mx-auto mt-7 max-w-lg text-muted-foreground">
-          The platter is the argument. Five dishes, one board, in the order they
+          The platter is the argument.{" "}
+          {platterCount.charAt(0).toUpperCase() + platterCount.slice(1)} dishes,
+          one board, in the order they
           are meant to be eaten.
         </p>
         <ButtonLink href="/order" variant="gold" size="lg" className="mt-10">

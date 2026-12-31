@@ -36,6 +36,24 @@ export interface DishVideo {
   label: string;
 }
 
+/** Another version of the same dish, e.g. Butter Sev Usal. */
+export interface DishVariant {
+  /** Joined to the dish slug for ordering: "sev-usal--butter". */
+  id: string;
+  name: string;
+  /** AUD cents. */
+  price: number;
+  diet: Diet;
+  description: string;
+}
+
+/** A paid top-up on the dish, e.g. extra sev. */
+export interface DishExtra {
+  name: string;
+  /** AUD cents. */
+  price: number;
+}
+
 export interface Dish {
   slug: string;
   name: string;
@@ -53,6 +71,10 @@ export interface Dish {
   price: number;
   /** Serving descriptor shown beside the price, e.g. "Plate", "8 Pieces". Omit if none was given. */
   unit?: string;
+  /** What refills for free, e.g. "Unlimited usal". */
+  unlimited?: string;
+  variants?: DishVariant[];
+  extras?: DishExtra[];
   category: DishCategory;
   diet: Diet;
   /** Present when a vegetarian dish can be made vegan on request. */

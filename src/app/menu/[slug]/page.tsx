@@ -39,8 +39,10 @@ export default async function DishPage({
   const dish = getDish(slug);
   if (!dish) notFound();
 
-  // Only four others on a five-dish menu — show the whole rest of the board.
   const others = dishes.filter((d) => d.slug !== dish.slug);
+  const variants = dish.variants ?? [];
+  const extras = dish.extras ?? [];
+  const benefits = dish.benefits ?? [];
 
   return (
     <>
@@ -93,6 +95,13 @@ export default async function DishPage({
                 </span>
               </div>
 
+              {dish.unlimited && (
+                <p className="mt-6 flex items-center gap-3 text-lg font-medium text-gold">
+                  <Check size={20} className="shrink-0" />
+                  {dish.unlimited}, refilled as often as you like
+                </p>
+              )}
+
               {dish.veganOption && (
                 <p className="mt-6 flex items-start gap-3 text-[0.9375rem] text-muted-foreground">
                   <Check size={18} className="mt-1 shrink-0 text-gold" />
@@ -113,6 +122,83 @@ export default async function DishPage({
           </div>
         </div>
       </section>
+
+      {/* ---------- Versions and extras ---------- */}
+      {(variants.length > 0 || extras.length > 0) && (
+        <section className="shell py-20 md:py-28" aria-labelledby="options-heading">
+          <Eyebrow>How it comes</Eyebrow>
+          <h2 id="options-heading" className="display-2 mt-5 max-w-2xl">
+            Your plate, your way
+          </h2>
+
+          <div className="mt-14 grid gap-16 lg:grid-cols-2 lg:gap-20">
+            {variants.length > 0 && (
+              <div>
+                <h3 className="eyebrow text-muted-foreground">
+                  Choose your {dish.name}
+                </h3>
+                <ul className="mt-4">
+                  {[
+                    {
+                      id: "classic",
+                      name: dish.name,
+                      price: dish.price,
+                      diet: dish.diet,
+                      description: dish.tagline,
+                    },
+                    ...variants,
+                  ].map((variant) => (
+                    <li
+                      key={variant.id}
+                      className="flex items-start justify-between gap-6 border-b border-[var(--border)] py-6"
+                    >
+                      <span>
+                        <span className="block font-display text-2xl">
+                          {variant.name}
+                        </span>
+                        <span className="prose-measure mt-2 block text-muted-foreground">
+                          {variant.description}
+                        </span>
+                        <span className="mt-3 block">
+                          <DietBadge diet={variant.diet} />
+                        </span>
+                      </span>
+                      <span className="shrink-0 font-display text-2xl tabular-nums">
+                        {formatPrice(variant.price)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {extras.length > 0 && (
+              <div>
+                <h3 className="eyebrow text-muted-foreground">Top it up</h3>
+                <ul className="mt-4">
+                  {extras.map((extra) => (
+                    <li
+                      key={extra.name}
+                      className="flex items-baseline justify-between gap-6 border-b border-[var(--border)] py-5"
+                    >
+                      <span className="text-lg">{extra.name}</span>
+                      <span className="shrink-0 font-display text-xl tabular-nums text-gold">
+                        +{formatPrice(extra.price)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {dish.unlimited && (
+                  <p className="mt-6 text-sm text-muted-foreground">
+                    {dish.unlimited} is included in the price. Extras are added
+                    on top.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* ---------- The story ---------- */}
       {dish.story && (
@@ -168,7 +254,9 @@ export default async function DishPage({
         <div className="shell py-20 md:py-28">
           <Eyebrow>Peace of mind</Eyebrow>
           <h2 id="contains-heading" className="display-2 mt-5 max-w-2xl">
-            Everything that goes in, and what it does
+            {benefits.length > 0
+              ? "Everything that goes in, and what it does"
+              : "Everything that goes in"}
           </h2>
 
           <div className="mt-16 grid gap-16 lg:grid-cols-3 lg:gap-12">
@@ -205,30 +293,32 @@ export default async function DishPage({
               </p>
             </div>
 
-            <div>
-              <h3 className="eyebrow text-muted-foreground">Nutrition</h3>
-              <div className="mt-6">
-                {dish.nutrition && (
+            {dish.nutrition && (
+              <div>
+                <h3 className="eyebrow text-muted-foreground">Nutrition</h3>
+                <div className="mt-6">
                   <NutritionPanel nutrition={dish.nutrition} />
-                )}
+                </div>
               </div>
-            </div>
+            )}
 
-            <div>
-              <h3 className="eyebrow text-muted-foreground">
-                What it does for you
-              </h3>
-              <ul className="mt-6 space-y-8">
-                {(dish.benefits ?? []).map((benefit) => (
-                  <li key={benefit.claim}>
-                    <p className="text-lg leading-snug">{benefit.claim}</p>
-                    {/* Every claim names the ingredient that earns it —
-                        vague wellness language reads as cheap. */}
-                    <p className="mt-2 text-sm text-gold">{benefit.source}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {benefits.length > 0 && (
+              <div>
+                <h3 className="eyebrow text-muted-foreground">
+                  What it does for you
+                </h3>
+                <ul className="mt-6 space-y-8">
+                  {benefits.map((benefit) => (
+                    <li key={benefit.claim}>
+                      <p className="text-lg leading-snug">{benefit.claim}</p>
+                      {/* Every claim names the ingredient that earns it —
+                          vague wellness language reads as cheap. */}
+                      <p className="mt-2 text-sm text-gold">{benefit.source}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </section>

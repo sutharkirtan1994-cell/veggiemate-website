@@ -33,7 +33,7 @@ export function PlatterBand() {
               The Veggie Mate Platter
             </h2>
             <p className="lede prose-measure mt-7 text-muted-foreground">
-              Tasting portions of all {count} dishes on one board, built to be
+              Tasting portions of {count} dishes on one board, built to be
               eaten in order — gentlest first, fiercest last. It is the only way
               to understand what we are actually doing here, and it is how most
               people who come back first came back.

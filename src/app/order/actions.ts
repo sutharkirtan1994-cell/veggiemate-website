@@ -1,6 +1,6 @@
 "use server";
 
-import { dishes, PLATTER_PRICE } from "@/content/dishes";
+import { orderChoices, PLATTER_PRICE } from "@/content/dishes";
 import { getPitch, pitches } from "@/lib/site";
 import type { OrderState } from "@/lib/order-state";
 import { validateOrder, type OrderValues } from "@/lib/order-validation";
@@ -40,8 +40,9 @@ export async function submitOrder(
     };
   }
 
+  const choices = orderChoices();
   const fieldErrors = validateOrder(values, {
-    orderable: ["platter", ...dishes.map((d) => d.slug)],
+    orderable: ["platter", ...choices.map((c) => c.slug)],
     pitchIds: pitches.map((p) => p.id),
     slotsByPitch: Object.fromEntries(pitches.map((p) => [p.id, p.slots])),
     today: new Date().toISOString().slice(0, 10),
@@ -56,7 +57,7 @@ export async function submitOrder(
     };
   }
 
-  const dish = dishes.find((d) => d.slug === values.dish);
+  const dish = choices.find((c) => c.slug === values.dish);
   const quantity = Number(values.quantity);
 
   const unitPrice = values.dish === "platter" ? PLATTER_PRICE : (dish?.price ?? 0);

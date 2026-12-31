@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Clock, Pin } from "@/components/icons";
 import { OrderForm } from "@/components/sections/order-form";
 import { Eyebrow } from "@/components/ui/badges";
-import { dishes } from "@/content/dishes";
+import { orderChoices } from "@/content/dishes";
 import { pitches } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -31,15 +31,7 @@ export default async function OrderPage({
           </p>
 
           <div className="mt-14">
-            <OrderForm
-              dishes={dishes.map((d) => ({
-                slug: d.slug,
-                name: d.name,
-                price: d.price,
-                unit: d.unit,
-              }))}
-              preselected={dish}
-            />
+            <OrderForm dishes={orderChoices()} preselected={dish} />
           </div>
         </div>
 
