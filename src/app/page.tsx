@@ -120,20 +120,27 @@ export default function HomePage() {
 
       <FindUs />
 
-      {/* ---------- Closing: the film, clear, with the copy on its own card ---------- */}
-      <section className="act-dark relative isolate flex min-h-[38rem] items-end overflow-hidden lg:min-h-[min(56.25vw,calc(100svh-5rem))]">
+      {/* ---------- Closing: the film, melting into the page behind the copy ---------- */}
+      <section className="act-dark relative isolate flex min-h-[38rem] items-center overflow-hidden lg:min-h-[min(56.25vw,calc(100svh-5rem))]">
         <AmbientVideo src="/video/hero.mp4" />
-        <div className="shell pointer-events-none relative w-full pb-6 pt-[26rem] lg:py-12">
-          <div className="pointer-events-auto max-w-md rounded-sm bg-[var(--background)] p-7 lg:p-9">
-            <h2 className="display-3 font-display">Order ahead. Turn up. Eat.</h2>
-            <p className="mt-4 text-muted-foreground">
-              Pre-orders skip the queue and nothing is charged until you collect.
-            </p>
-            <ButtonLink href="/order" variant="gold" size="lg" className="mt-7">
-              Pre-order now
-              <ArrowRight size={18} />
-            </ButtonLink>
-          </div>
+        <div className="shell pointer-events-none relative isolate py-24 text-center">
+          {/* A soft shade behind the words only, so they read on bright frames. */}
+          <div
+            aria-hidden="true"
+            className="absolute -inset-x-1/3 inset-y-0 -z-10 md:inset-x-0"
+            style={{
+              background:
+                "radial-gradient(closest-side, color-mix(in srgb, var(--background) 72%, transparent) 0%, color-mix(in srgb, var(--background) 62%, transparent) 55%, transparent 100%)",
+            }}
+          />
+          <h2 className="display-2 mx-auto max-w-2xl">Order ahead. Turn up. Eat.</h2>
+          <p className="lede mx-auto mt-6 max-w-lg">
+            Pre-orders skip the queue and nothing is charged until you collect.
+          </p>
+          <ButtonLink href="/order" variant="gold" size="lg" className="pointer-events-auto mt-9">
+            Pre-order now
+            <ArrowRight size={18} />
+          </ButtonLink>
         </div>
       </section>
     </>

@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
+const EDGE_FADE =
+  "linear-gradient(to bottom, transparent, #000 24%, #000 70%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent)";
+
 /**
- * A silent looping background video, shown sharp and at full strength: no
- * poster photo beneath it, no blur, no scrim. Copy placed over it must bring
- * its own solid ground.
+ * A silent looping background video at 70% strength, its edges dissolving into
+ * the section's own background. No poster photo sits beneath it.
  *
  * It is fetched only as it nears the viewport, and pauses off-screen. On Data
  * Saver or a 2g/3g connection it waits for the visitor to press play.
@@ -98,7 +100,13 @@ export function AmbientVideo({ src, className }: { src: string; className?: stri
           preload="auto"
           aria-hidden="true"
           tabIndex={-1}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover opacity-70"
+          style={{
+            maskImage: EDGE_FADE,
+            WebkitMaskImage: EDGE_FADE,
+            maskComposite: "intersect",
+            WebkitMaskComposite: "source-in",
+          }}
         />
       )}
       <button
